@@ -22,7 +22,7 @@ The project leverages an **Agentic AI architecture** using **Retrieval-Augmented
 3. **Vector Database:** Pinecone
 4. **Memory Storage:** PostgreSQL
 
-*(Add your architecture diagram here: `![Architecture](docs/architecture.png)`)*
+![System Architecture](docs/architecture.png)
 
 ## 🚀 Quick Start (Importing the Workflow)
 To run this project locally or on your own server:
@@ -50,12 +50,12 @@ The entire stack is self-hosted on a VPS using [Coolify](https://coolify.io), an
 | **Traefik** | Reverse proxy + automatic HTTPS (Let's Encrypt) | Built into Coolify |
 
 ### 2. Reverse Proxy & HTTPS
-Coolify ships with **Traefik** as its default reverse proxy. When a domain (e.g. `n8n.enset-skikda.dz`) is assigned to the n8n resource, Coolify automatically:
+Coolify ships with **Traefik** as its default reverse proxy. When a domain (e.g. `n8n.enset-skikda.dz:8000`) is assigned to the n8n resource, Coolify automatically:
 * Routes external traffic to the n8n container.
 * Provisions and renews a **Let's Encrypt** TLS certificate.
 * Exposes the public **Webhook URLs** over HTTPS — required for the Telegram and Web Chat triggers to receive callbacks.
 
-> ⚠️ **Critical:** n8n must be told its public address so generated webhook URLs are correct. Set the environment variable `WEBHOOK_URL=https://n8n.enset-skikda.dz/` (matching the domain configured in Coolify). Without this, Telegram/webhook callbacks will fail.
+> ⚠️ **Critical:** n8n must be told its public address so generated webhook URLs are correct. Set the environment variable `WEBHOOK_URL=https://n8n.enset-skikda.dz:8000/` (matching the domain and port configured in Coolify). Without this, Telegram/webhook callbacks will fail.
 
 ### 3. Deploying with Docker Compose
 The n8n + PostgreSQL stack can be deployed as a single **Docker Compose** resource inside Coolify. Create a new resource → *Docker Compose* → paste the configuration below:
@@ -79,7 +79,7 @@ services:
       - postgres
     environment:
       # --- Public address (Traefik-managed domain) ---
-      - WEBHOOK_URL=https://n8n.enset-skikda.dz/
+      - WEBHOOK_URL=https://n8n.enset-skikda.dz:8000/
       - N8N_HOST=n8n.enset-skikda.dz
       - N8N_PROTOCOL=https
       - N8N_PORT=5678
