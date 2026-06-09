@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+.env.*
+*.env
+secrets/
+credentials.json
+
+# n8n local data
+.n8n/
+n8n_data/
+
+# Node / tooling
+node_modules/
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
